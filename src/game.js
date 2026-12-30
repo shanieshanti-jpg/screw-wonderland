@@ -28,8 +28,12 @@ function init3D(){
   root=new THREE.Group();scene.add(root);raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};new ResizeObserver(resize).observe(host);resize();
   let dragging=false,moved=false,lastX=0,lastY=0;
+  // Full 360-degree touch/mouse rotation. No pitch clamp: players can inspect
+  // the roof, underside, front, back and both sides of every structure.
+  renderer.domElement.style.touchAction='none';
+  root.rotation.order='YXZ';
   renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
-  renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;root.rotation.y+=dx*.009;root.rotation.x=Math.max(-.42,Math.min(.42,root.rotation.x+dy*.004));lastX=e.clientX;lastY=e.clientY;});
+  renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;root.rotation.y+=dx*.012;root.rotation.x+=dy*.012;lastX=e.clientX;lastY=e.clientY;});
   renderer.domElement.addEventListener('pointerup',e=>{dragging=false;if(!moved)tap(e);});renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
   const animate=()=>{animationId=requestAnimationFrame(animate);if(!paused){renderer.render(scene,camera);}};animate();
 }
