@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 
 const COLORS = [
   {name:'Pink',hex:0xf044a0,css:'#f044a0'}, {name:'Yellow',hex:0xffc52f,css:'#ffc52f'},
