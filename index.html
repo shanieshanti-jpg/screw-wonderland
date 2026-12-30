@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#a9ddfa" />
+  <meta name="description" content="Unscrew, sort and uncover adorable 3D puzzle worlds in Screw Wonderland." />
+  <title>Screw Wonderland</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <button class="round back" id="backBtn" aria-label="Back">‹</button>
+      <div class="level-meta"><span class="eyebrow">SCREW WONDERLAND</span><strong id="levelLabel">LEVEL 1</strong></div>
+      <button class="round sound" id="soundBtn" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="tray-panel">
+      <div class="tray-row" id="trayRow"></div>
+      <div class="reserve-row" id="reserveRow" aria-label="Reserve slots"></div>
+    </section>
+    <section class="scene-wrap" id="sceneWrap">
+      <div id="scene" aria-label="Interactive 3D puzzle. Drag to rotate and tap screws to remove them."></div>
+      <div class="scene-hint" id="sceneHint">↻ DRAG TO ROTATE · TAP A SCREW</div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </section>
+    <footer class="bottom-panel">
+      <div class="progress-line"><span id="progressText">0 / 18 screws</span><div class="progress-track"><i id="progressFill"></i></div></div>
+      <div class="boosters">
+        <button class="booster" id="undoBtn"><span class="booster-icon">↶</span><b>UNDO</b><small id="undoCount">3</small></button>
+        <button class="booster" id="shuffleBtn"><span class="booster-icon">✣</span><b>HINT</b><small id="hintCount">3</small></button>
+        <button class="booster" id="extraBtn"><span class="booster-icon">＋</span><b>EXTRA TRAY</b><small id="extraCount">1</small></button>
+        <button class="booster pause" id="pauseBtn"><span class="booster-icon">Ⅱ</span><b>PAUSE</b><small>Ⅱ</small></button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="overlay show" id="homeOverlay">
+    <div class="modal home-card">
+      <div class="logo-mark">✦</div>
+      <p class="eyebrow">A LITTLE WORLD OF BIG PUZZLES</p>
+      <h1>SCREW<br><em>WONDERLAND</em></h1>
+      <p class="modal-copy">Unscrew the magic. Sort the colours. Reveal the wonder.</p>
+      <div class="world-pill">🍬 SWEET CHRISTMAS VILLAGE</div>
+      <button class="primary" id="playBtn">PLAY LEVEL <span>➜</span></button>
+      <div class="home-stats"><span>⭐ <b id="starTotal">0</b> stars</span><span>🏡 <b id="homeLevel">1</b> / 250</span></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="pauseOverlay"><div class="modal small-modal"><div class="modal-icon">Ⅱ</div><h2>PAUSED</h2><p>Take a little break.</p><button class="primary" id="resumeBtn">KEEP PLAYING</button><button class="secondary" id="restartBtn">RESTART LEVEL</button><button class="text-button" id="homeBtn">MAIN MENU</button></div></div>
+  <div class="overlay" id="winOverlay"><div class="modal small-modal"><div class="modal-icon">🏆</div><p class="eyebrow">WONDERFUL WORK!</p><h2>LEVEL COMPLETE</h2><div class="big-stars" id="winStars">★★★</div><p id="winCopy">You uncovered every screw!</p><button class="primary" id="nextBtn">NEXT LEVEL <span>➜</span></button></div></div>
+  <div class="overlay" id="loseOverlay"><div class="modal small-modal"><div class="modal-icon">🧩</div><h2>NO MORE SPACE</h2><p>Your reserve is full. Give it another try!</p><button class="primary" id="retryBtn">TRY AGAIN</button><button class="text-button" id="loseHomeBtn">MAIN MENU</button></div></div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

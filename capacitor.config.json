@@ -1,0 +1,6 @@
+{
+  "appId": "com.screwwonderland.game",
+  "appName": "Screw Wonderland",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
